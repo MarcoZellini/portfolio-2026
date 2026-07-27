@@ -1,47 +1,22 @@
 <script setup lang="ts">
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
+import { ref } from 'vue'
+import RadialNav from './components/RadialNav.vue'
+import HomeView from './pages/HomeView.vue'
+import AboutView from './pages/AboutView.vue'
+import ProjectsView from './pages/ProjectsView.vue'
+import ContactView from './pages/ContactView.vue'
+
+const pages: Record<string, unknown> = {
+  home: HomeView,
+  about: AboutView,
+  projects: ProjectsView,
+  contact: ContactView,
+}
+
+const currentPage = ref('home')
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
-
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
-    </div>
-  </header>
-
-  <main>
-    <TheWelcome />
-  </main>
+  <component :is="pages[currentPage]" />
+  <RadialNav v-model="currentPage" />
 </template>
-
-<style scoped>
-header {
-  line-height: 1.5;
-}
-
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-}
-</style>
